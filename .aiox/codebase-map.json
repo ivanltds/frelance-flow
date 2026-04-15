@@ -1,0 +1,76 @@
+{
+  "project": "frelance-flow",
+  "mappedAt": "2026-04-15T20:52:18.683Z",
+  "version": "1.0",
+  "structure": {
+    "type": "directory",
+    "files": [
+      ".env",
+      ".env.example",
+      ".gitignore",
+      "AGENTS.md",
+      "package-lock.json",
+      "package.json"
+    ],
+    "children": {
+      "supabase": {
+        "type": "directory",
+        "files": [
+          ".gitignore",
+          "config.toml"
+        ],
+        "children": {
+          "migrations": {
+            "type": "directory",
+            "purpose": "Database migrations",
+            "files": [
+              "20260415205042_remote_schema.sql"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "services": [],
+  "patterns": {
+    "stateManagement": null,
+    "apiCalls": null,
+    "errorHandling": null,
+    "testing": null
+  },
+  "conventions": {
+    "fileNaming": "camelCase (2 files)",
+    "componentNaming": null,
+    "imports": "mixed (absolute and relative)",
+    "exports": "mixed",
+    "indentation": null,
+    "quotes": null,
+    "language": "JavaScript"
+  },
+  "dependencies": {
+    "runtime": [],
+    "dev": [
+      "husky"
+    ],
+    "peer": [],
+    "optional": [],
+    "packageManager": "npm"
+  },
+  "stats": {
+    "totalFiles": 9,
+    "codeFiles": 0,
+    "testFiles": 0,
+    "components": 0,
+    "configFiles": 2
+  },
+  "configFiles": [
+    {
+      "name": ".env.example",
+      "path": ".env.example"
+    },
+    {
+      "name": "package.json",
+      "path": "package.json"
+    }
+  ]
+}
