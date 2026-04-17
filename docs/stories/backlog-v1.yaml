@@ -1,0 +1,194 @@
+
+story: US1.1-auth-github
+title: Autenticação via GitHub
+status: approved
+priority: high
+epic: Epic 1 - Foundation & Infiltration Brain
+description: |
+  Como Bruno, quero entrar no app via GitHub para que meu perfil técnico seja mapeado automaticamente.
+acceptance_criteria:
+  1: Login via Supabase OAuth (GitHub) funcional.
+  2: Criação automática de registro na tabela profiles no primeiro acesso.
+  3: Redirecionamento para o Dashboard em Dark Mode.
+---
+story: US1.2-briefing-extraction
+title: Captura e Extração de Briefing
+status: approved
+priority: high
+epic: Epic 1 - Foundation & Infiltration Brain
+description: |
+  Como Bruno, quero colar o texto de um job (Workana/LinkedIn) para que a IA extraia os requisitos técnicos e de negócio.
+acceptance_criteria:
+  1: Campo de input no Dashboard para texto bruto ou upload de PDF.
+  2: Integração com Edge Function chamando Gemini/GPT para parsing.
+  3: Exibição dos requisitos extraídos em formato JSON editável na UI.
+---
+story: US1.3-proposal-generator
+title: Gerador de Proposta 'Plain Text'
+status: approved
+priority: high
+epic: Epic 1 - Foundation & Infiltration Brain
+description: |
+  Como Bruno, quero gerar uma proposta em texto puro formatada para colar de volta na plataforma de jobs.
+acceptance_criteria:
+  1: Botão 'Gerar Proposta' após a extração do briefing.
+  2: Proposta inclui Resumo da Stack, Fases, Prazos Estimados e Valor.
+  3: Botão 'Copiar para Área de Transferência' funcional.
+---
+story: US1.4-unit-testing-business-logic
+title: Fortalecimento de Testes Unitários e Lógica de Negócio
+status: todo
+priority: medium
+epic: Epic 1 - Foundation & Infiltration Brain
+description: |
+  Como Developer, quero implementar testes unitários abrangentes para a lógica de negócio (extração e risco) para garantir confiabilidade.
+acceptance_criteria:
+  1: Testes unitários para parsing da IA mockada.
+  2: Testes unitários para o cálculo do Cone da Incerteza isolado.
+  3: 100% de cobertura nos casos de borda do parser JSON.
+---
+story: US1.5-concurrency-persistence
+title: Validação de Concorrência e Persistência de Propostas
+status: todo
+priority: medium
+epic: Epic 1 - Foundation & Infiltration Brain
+description: |
+  Como Bruno, quero que minhas propostas sejam salvas de forma segura no banco de dados sem risco de perda por concorrência.
+acceptance_criteria:
+  1: Gravação atômica da proposta gerada no array `leads.proposals`.
+  2: Tratamento de erros de rede durante o salvamento pós-streaming.
+  3: Visualização histórica de propostas anteriores no Dashboard.
+---
+story: US1.6-security-isolation-rls
+title: Security Hardening & Cross-User Isolation (RLS)
+status: todo
+priority: high
+epic: Epic 1 - Foundation & Infiltration Brain
+description: |
+  Como Bruno, quero ter certeza de que meus leads e propostas não são visíveis para outros freelancers logados no sistema.
+acceptance_criteria:
+  1: Políticas de RLS validadas para todas as tabelas (leads, projects, tasks).
+  2: Teste automatizado de tentativa de acesso cross-user (access denial).
+  3: Proteção de campos sensíveis (embeddings, API keys) via RLS.
+---
+story: US1.7-env-production-readiness
+title: Environment & Production Readiness
+status: todo
+priority: medium
+epic: Epic 1 - Foundation & Infiltration Brain
+description: |
+  Como DevOps, quero que o ambiente de build seja padronizado e seguro para deploy em produção.
+acceptance_criteria:
+  1: Script de validação de segredos no `.env`.
+  2: Remoção de flags experimentais instáveis do `next.config.ts`.
+  3: Padronização de logs de servidor para monitoramento.
+---
+story: US1.8-ai-orchestrator-pattern
+title: Abstração de Serviços de IA (AI Orchestrator Pattern)
+status: todo
+priority: medium
+epic: Epic 1 - Foundation & Infiltration Brain
+description: |
+  Como Developer, quero centralizar a seleção de modelos e gerenciamento de prompts em uma camada de serviço para facilitar a manutenção.
+acceptance_criteria:
+  1: Criação de src/lib/ai/orchestrator.ts.
+  2: Prompts movidos para src/lib/ai/prompts.ts.
+  3: Refatoração das rotas de API para usar o Orchestrator.
+---
+story: US1.9-shared-domain-types
+title: Centralização do Esquema de Dados (Domain Types)
+status: todo
+priority: medium
+epic: Epic 1 - Foundation & Infiltration Brain
+description: |
+  Como Developer, quero unificar os schemas Zod e tipos TS em um diretório compartilhado para evitar dessincronia entre API e UI.
+acceptance_criteria:
+  1: Schema de Requirements movido para src/shared/types/.
+  2: Tipos inferidos via Zod usados em toda a aplicação.
+---
+story: US1.10-api-rate-limiting
+title: Middleware de Resiliência (API Rate Limiting)
+status: todo
+priority: medium
+epic: Epic 1 - Foundation & Infiltration Brain
+description: |
+  Como System Owner, quero implementar rate-limiting nas rotas de IA para proteger cotas e evitar custos excessivos.
+acceptance_criteria:
+  1: Implementação de rate limiter no middleware.
+  2: Mensagem clara de erro (429) na UI.
+---
+story: US2.1-github-sync
+title: Sincronização de Repositórios (Tech Profiler)
+status: todo
+priority: medium
+epic: Epic 2 - Tech Engine
+description: |
+  Como Bruno, quero sincronizar meus repositórios para que o sistema valide minha velocidade real em diferentes tecnologias.
+acceptance_criteria:
+  1: Varredura de metadados do GitHub (linguagens, frequência de commits).
+  2: Armazenamento de tech_profile na tabela profiles.
+  3: Geração de embeddings semânticos no pgvector para busca futura.
+---
+story: US2.2-uncertainty-cone
+title: Cálculo do Cone da Incerteza (Risk Manager)
+status: todo
+priority: medium
+epic: Epic 2 - Tech Engine
+description: |
+  Como Bruno, quero que o sistema sugira uma margem de segurança no prazo baseada no meu fit técnico com o projeto.
+acceptance_criteria:
+  1: Comparação automática entre Requisitos do Job vs. Tech Profile.
+  2: Apresentação de range de prazos (ex: '10 a 14 dias') na proposta.
+  3: Alerta visual de 'Alta Complexidade/Nova Stack' se o fit for baixo.
+---
+story: US3.1-agile-kanban
+title: Quadro Kanban de Fluxo Contínuo
+status: todo
+priority: high
+epic: Epic 3 - Portal do Cliente Ágil
+description: |
+  Como Bruno, quero gerenciar minhas tarefas em um Kanban para manter o fluxo de entrega incremental.
+acceptance_criteria:
+  1: Colunas Backlog, Fazendo, Validação, Entregue.
+  2: Drag & drop de cards com persistência no banco (tasks.status).
+  3: Realtime ativo: movimento reflete instantaneamente para o cliente (se aberto).
+---
+story: US3.2-client-portal
+title: Portal Externo via Magic Link
+status: todo
+priority: high
+epic: Epic 3 - Portal do Cliente Ágil
+description: |
+  Como Cliente, quero acessar o portal do meu projeto via link único para acompanhar as entregas.
+acceptance_criteria:
+  1: Geração de portal_token UUID único por projeto.
+  2: Página pública acessível sem login via Magic Link.
+  3: Visão do Kanban em modo 'Visualização e Aprovação'.
+---
+story: US3.3-approval-gate
+title: Gate de Aprovação Incremental (Audit Trail)
+status: todo
+priority: high
+epic: Epic 3 - Portal do Cliente Ágil
+description: |
+  Como Cliente, quero aprovar cards na coluna de Validação para que o projeto avance oficialmente.
+acceptance_criteria:
+  1: Botão 'Aprovar' no card move para 'Entregue'.
+  2: Registro automático na tabela audit_logs (imputável).
+  3: Botão 'Rejeitar' exige comentário e volta o card para 'Fazendo'.
+---
+story: US4.1-cash-cycle
+title: [REVISÃO-NECESSÁRIA] Ciclo de Pagamento & Aceite de Proposta
+status: backlog
+priority: medium
+epic: Epic 4 - Cash Cycle
+description: |
+  Como Bruno, quero que o cliente pague um sinal logo após aceitar a proposta no portal.
+---
+story: US5.1-agency-scale
+title: [REVISÃO-NECESSÁRIA] Escala para Micro-Agências (Multi-user)
+status: backlog
+priority: low
+epic: Step 2 - Agência
+description: |
+  Como Dono de Agência, quero convidar colaboradores para gerenciar projetos em conjunto.

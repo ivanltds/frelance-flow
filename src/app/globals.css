@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #61afef;
+  --color-bg-dark: #282c34;
+  --color-bg-darker: #21252b;
+  --color-border: #3e4451;
+  --color-text-dim: #abb2bf;
+}
+
+:root {
+  --background: #282c34;
+  --foreground: #abb2bf;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  @apply antialiased font-sans;
+}

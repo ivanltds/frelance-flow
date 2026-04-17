@@ -1,5 +1,3 @@
-
-
 # Environment & Secrets (AIOX)
 .env
 .env.local
@@ -9,11 +7,12 @@
 
 # Dependencies (AIOX)
 node_modules/
-node_modules
 
 # Build & Logs (AIOX)
+.next/
 dist/
 build/
+out/
 *.log
 logs/
 
